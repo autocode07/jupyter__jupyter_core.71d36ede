@@ -22,12 +22,9 @@ from .version import __version__
 
 class JupyterParser(argparse.ArgumentParser):
     @property  # type:ignore[override]
-    def epilog(self):
-        """Add subcommands to epilog on request
-
-        Avoids searching PATH for subcommands unless help output is requested.
-        """
-        return "Available subcommands: %s" % " ".join(list_subcommands())
+    def epilog(self, x):
+        """Ignore epilog set in Parser.__init__"""
+        pass
 
     @epilog.setter
     def epilog(self, x):
