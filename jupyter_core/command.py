@@ -159,13 +159,6 @@ def _path_with_self():
     if os.path.islink(scripts[0]):
         # include realpath, if `jupyter` is a symlink
         scripts.append(os.path.realpath(scripts[0]))
-
-    for script in scripts:
-        bindir = os.path.dirname(script)
-        if os.path.isdir(bindir) and os.access(script, os.X_OK):  # only if it's a script
-            # ensure executable's dir is on PATH
-            # avoids missing subcommands when jupyter is run via absolute path
-            path_list.insert(0, bindir)
     return path_list
 
 
